@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-200635-0B84-GirardPlagneExactTwoDimensionalBoxDavenportConstant",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every integer $m\\ge 2$, let $B_m=([-m,m]\\cap\\mathbb{Z})^2$ and let $q(m)$ be the least prime that does not divide $m$. The conjecture asserts\n$$D(B_m)=4m^2-q(m).$$",
+          "title": "Girard–Plagne conjecture on the exact Davenport constant of the two-dimensional integer box",
+          "value": "The conjecture determines the maximum length of a minimal zero-sum sequence in the square integer box at every integer radius at least two, allowing any support size."
+        },
+        "zh": {
+          "statement": "对每个整数 $m\\ge 2$，令 $B_m=([-m,m]\\cap\\mathbb{Z})^2$，并令 $q(m)$ 为不整除 $m$ 的最小素数。猜想断言\n$$D(B_m)=4m^2-q(m).$$",
+          "title": "Girard–Plagne 关于二维整数盒 Davenport 常数精确值的猜想",
+          "value": "这个猜想确定了每个整数半径至少为二的正方形整数盒中极小零和序列的最大长度，允许任意支撑大小。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Benjamin Girard",
+          "Alain Plagne"
+        ],
+        "locator": "Section Two, the first assertion of Conjecture One, on printed page three.",
+        "path": "README.md",
+        "prior_credit": "Benjamin Girard and Alain Plagne posed the exact-value conjecture. Their Theorem One determines the maximum when the support has three elements, and their Corollary Two gives a lower bound for the unrestricted maximum.",
+        "revision": "24346fb14a8cb4b3616bee49d8cc894c04d8bd89",
+        "sha256": "703b6408331170b0b0acbe7ef07bcf5a4985a26fc7ab5cc92748023c53a33d0b"
+      },
+      "state": "preparing",
+      "target_digest": "56973d21551e9919cd7aeff3f4499e7c4097d5f082085d0c3bf188a0bee19990"
+    }
+  }
 }
