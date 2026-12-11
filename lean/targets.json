@@ -24,6 +24,30 @@
           "value": "这个猜想确定了每个整数半径至少为二的正方形整数盒中极小零和序列的最大长度，允许任意支撑大小。"
         }
       },
+      "review": {
+        "boundary_cases": "Radius two is included and radius one is outside the paper assertion. Both endpoints of each coordinate interval are included. The minimality test covers only nonempty proper submultisets, so it allows the single zero vector.",
+        "correspondence": {
+          "conclusion": "The attained maximum length equals four times the square of the radius minus the least prime that does not divide that radius. Every admissible length is bounded above by this maximum.",
+          "correspondence": "The Lean coordinates encode box membership by absolute values. Finite multiplicity functions encode the sequences up to permutation, with pointwise smaller multiplicities representing selections of positions. The least prime and greatest length are specified by membership and order.",
+          "definitions": "Section One defines the integer box, the length and sum of a finite sequence, minimality over nonempty proper sets of positions and the unrestricted maximum. Section Two defines the least prime failing to divide the radius.",
+          "hypotheses": "The parameter ranges over all integer radii of at least two. Each sequence is finite and has vectors in the closed square integer box. Multiplicities may exceed one, and all support sizes are admitted.",
+          "reviewer": "site-review-SUr7sCe05Gz_G9cczST3YYXQx6WOdqTGQ4p1axBvmwM",
+          "scope": "Girard and Plagne explicitly state the two-dimensional exact value in the first assertion of Conjecture One. Its second assertion concerns the uniqueness of extremizers up to symmetries and reordering. The same paper separately asks about a normalized fixed-support limit.",
+          "source_statement": "The first assertion of Conjecture One on printed and PDF page three of the fixed preprint conjectures an exact value for the unrestricted Davenport constant of the two-dimensional integer box at every integer radius of at least two."
+        },
+        "dependencies": "The proof obligation uses Mathlib for finitely supported multiplicities, integer vectors, primality, divisibility and order extrema. The definitions are local to the frozen target and use the definitions on pages one and two of the paper.",
+        "domains": "Radii, multiplicities, prime candidates and lengths are natural numbers. Vector coordinates and the arithmetic of the final value lie in the integers. The dimension is fixed at two.",
+        "evidence": {
+          "audit_sha256": "7365d2e0760cb0c1fd6ebe9c3b15a26fafd06d1e7c9b0da57e0e8e17981edfa5",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e87af4606990731c67a0e0084c75cfd4081de4849a6ba925d931ebeb5741369d"
+        },
+        "nonvacuity": "The singleton sequence consisting of the zero vector is eligible at every stated radius. A prime divisor of the radius plus one cannot divide the radius, so the prime candidates are nonempty. The paper records a finite upper bound for the unrestricted lengths on page two.",
+        "preparer": "site-publication-24346fb14a8cb4b3616bee49d8cc894c04d8bd89",
+        "reviewer": "site-review-SUr7sCe05Gz_G9cczST3YYXQx6WOdqTGQ4p1axBvmwM",
+        "source_sha256": "703b6408331170b0b0acbe7ef07bcf5a4985a26fc7ab5cc92748023c53a33d0b",
+        "target_digest": "56973d21551e9919cd7aeff3f4499e7c4097d5f082085d0c3bf188a0bee19990"
+      },
       "source": {
         "authors": [
           "Benjamin Girard",
@@ -35,7 +59,7 @@
         "revision": "24346fb14a8cb4b3616bee49d8cc894c04d8bd89",
         "sha256": "703b6408331170b0b0acbe7ef07bcf5a4985a26fc7ab5cc92748023c53a33d0b"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "56973d21551e9919cd7aeff3f4499e7c4097d5f082085d0c3bf188a0bee19990"
     }
   }
