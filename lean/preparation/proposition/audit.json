@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The first radius is two. The implication imposes no obligation at zero or one, in agreement with Conjecture One.",
+      "clause": "radius",
+      "conclusion": "For each admitted radius the target must provide both the prime and the greatest length with the stated equality.",
+      "definitions": "A natural-number radius with lower bound two represents exactly the integers admitted by the conjecture.",
+      "dependencies": "The radius binder uses natural-number order. Integer coercions occur later where the coordinate and value formulas require them.",
+      "hypotheses": "The only restriction on the radius in the leading implication is that it is at least two.",
+      "nonvacuity": "There are admitted radii, including two, and the existential obligations are inside the implication for every such radius.",
+      "quantifiers": "The universal radius binder precedes both existential witnesses, so the witnesses may depend on the radius.",
+      "scope_and_credit": "Both Benjamin Girard and Alain Plagne give this quantifier in the first assertion of Conjecture One on printed page three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A coordinate equal to either signed endpoint satisfies the bound. A vector of multiplicity zero imposes no condition.",
+      "clause": "closed-two-dimensional-box",
+      "conclusion": "All vectors that occur in an eligible sequence belong to the box in the manuscript and the original paper.",
+      "definitions": "A function from the two-element coordinate index to the integers represents an ordered pair of integers.",
+      "dependencies": "The target uses the Mathlib finite coordinate index, integers, their absolute value and the support of a finite multiplicity function.",
+      "hypotheses": "The coordinatewise absolute-value bound at the current radius gives exactly membership in the closed square integer box.",
+      "nonvacuity": "The box contains the zero vector at every admitted radius and also contains vectors on its boundary.",
+      "quantifiers": "For every vector with positive multiplicity, the bound is checked for each of its two coordinates.",
+      "scope_and_credit": "The closed integer interval and box conventions come from Section One, applied to Conjecture One in dimension two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At radius two, two divides the radius and three is the least qualifying prime. The direction of divisibility is prime into radius.",
+      "clause": "least-nondividing-prime",
+      "conclusion": "Leastness requires the witness itself to qualify and to be no greater than every qualifying prime.",
+      "definitions": "The candidate set consists of natural primes whose natural divisibility relation with the radius fails.",
+      "dependencies": "Mathlib supplies natural primality, natural divisibility and the order predicate for membership and leastness.",
+      "hypotheses": "Primality and failure to divide the radius both constrain membership in the candidate set.",
+      "nonvacuity": "Any prime divisor of the radius plus one fails to divide the radius, since a common divisor would divide one.",
+      "quantifiers": "The witness is chosen separately for each admitted radius. Its leastness compares it with every eligible prime.",
+      "scope_and_credit": "Section Two on printed page two defines this function immediately before the statement of Theorem One.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A singleton is allowed. Even if the empty sequence were admitted by the paper convention, its length zero cannot increase the maximum.",
+      "clause": "finite-sequence-and-length",
+      "conclusion": "The target counts all occurrences, and any finite sequence gives such a witness by collecting its occurrences by vector.",
+      "definitions": "Natural multiplicities encode repeated vectors, and the final sum of the multiplicities equals the sequence length.",
+      "dependencies": "Finite support and its sum operation implement multiplicity counts. The coordinate and minimality conditions lie in the same length set.",
+      "hypotheses": "Finite support gives a finite sequence. A nonzero multiplicity function enforces positive length as stipulated by the manuscript.",
+      "nonvacuity": "The singleton zero vector supplies an admissible sequence of positive length for every radius in scope.",
+      "quantifiers": "Each candidate length is witnessed by a finite multiplicity function on integer pairs. Distinct lengths may have different witnesses.",
+      "scope_and_credit": "Section One on page one defines length by the number of positions and support by the distinct vectors that occur.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A repeated vector contributes once for each occurrence. A vector of multiplicity zero cannot affect the sum.",
+      "clause": "whole-sequence-zero-sum",
+      "conclusion": "The total of the entire sequence vanishes in both integer coordinates.",
+      "definitions": "Summing each integer pair with its multiplicity as a scalar reproduces the ordered sequence sum in the abelian group.",
+      "dependencies": "The target uses finite-support summation, integer scalar multiplication of integer vectors and pointwise vector addition.",
+      "hypotheses": "The target requires total f to be zero inside the definition of the admissible lengths.",
+      "nonvacuity": "The singleton zero vector has total zero and is nonempty, so this condition has a witness within the box.",
+      "quantifiers": "Every sequence witnessing an admissible length is checked by the same total function.",
+      "scope_and_credit": "The zero-sum condition appears in the sequence definitions in Section One on printed page one.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty selection and the whole sequence are excluded even if their vector sums vanish. Repeated vectors may be selected partially.",
+      "clause": "minimality-on-proper-subsequences",
+      "conclusion": "Every nonempty proper subsequence has nonzero vector sum, preserving the direction of the minimality condition.",
+      "definitions": "Pointwise order expresses available multiplicities. Every selection of positions produces its multiplicities, and every admissible smaller function can be realized by selecting occurrences.",
+      "dependencies": "The proof obligation uses pointwise order and the same total function for selected and full multiplicities. Vector addition is insensitive to the order of occurrences.",
+      "hypotheses": "A candidate subsequence uses at most the original count of every vector and differs from both the empty and the whole sequence.",
+      "nonvacuity": "A singleton has no eligible proper subsequence, which is a valid instance. At longer lengths the condition tests all eligible count functions.",
+      "quantifiers": "The quantifier runs over all smaller multiplicity choices satisfying the three restrictions, matching all eligible selections of positions.",
+      "scope_and_credit": "Section One on printed page one quantifies over nonempty proper sets of positions in its definition of minimality.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Single-vector and larger supports enter the same length set. Counts of repeated positions contribute to length for every size of support.",
+      "clause": "unrestricted-maximum",
+      "conclusion": "The maximum is a member of the length set and an upper bound for every other length in the set.",
+      "definitions": "The length set imposes box membership, nonemptiness, vanishing total and minimality. Its support condition tests membership for each occurring vector.",
+      "dependencies": "The Mathlib greatest-element predicate supplies attainment and the upper-bound comparison over the locally defined length set.",
+      "hypotheses": "All finite natural multiplicity functions satisfying those conditions are eligible irrespective of the number of distinct vectors.",
+      "nonvacuity": "The singleton zero vector gives a member, and the known unrestricted upper estimate on page two gives boundedness at each admitted radius.",
+      "quantifiers": "Greatestness ranges over every admissible length at the same radius and includes a witness attaining the maximum.",
+      "scope_and_credit": "Section One defines the unrestricted Davenport constant. Theorem One on page three gives a separate result under the three-element support condition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Radius two is included and the asserted value is thirteen there. Integer subtraction preserves the expression without natural-number truncation.",
+      "clause": "exact-value",
+      "conclusion": "The maximum length is exactly four times the squared radius minus that least prime. The equality entails both attainment at that value and the matching upper bound.",
+      "definitions": "The final equality coerces the witnesses and radius to the integers and uses ordinary squaring, multiplication and subtraction.",
+      "dependencies": "The value uses integer arithmetic and the two order extrema defined by the adjacent conjuncts. The target imports Mathlib.",
+      "hypotheses": "The accompanying conjuncts make the prime the least qualifying one and the length the attained unrestricted maximum.",
+      "nonvacuity": "Corollary Two and its construction establish the lower bound for each admitted radius. The exact equality still requires the corresponding unrestricted upper bound.",
+      "quantifiers": "The equality must hold for every radius quantified above, using the prime and greatest-length witnesses at that radius.",
+      "scope_and_credit": "This is the first assertion of Conjecture One by Girard and Plagne. The following assertion in the original separately classifies all sequences attaining the maximum.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e87af4606990731c67a0e0084c75cfd4081de4849a6ba925d931ebeb5741369d",
+  "repository": "lean4human/L4H-20261211-200635-0B84-GirardPlagneExactTwoDimensionalBoxDavenportConstant",
+  "reviewer_operation": "site-review-SUr7sCe05Gz_G9cczST3YYXQx6WOdqTGQ4p1axBvmwM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The first assertion of Conjecture One in Section Two on printed and PDF page three is fully accounted for. The radius and box clauses preserve the quantified domain, the prime clause follows the page two definition, and the sequence, total, minimality and maximum clauses follow the page one definitions and retain arbitrary support size. The final clause preserves the exact equality, including attainment. The following assertion explicitly addresses the classification of extremizers.",
+  "source_digest": "703b6408331170b0b0acbe7ef07bcf5a4985a26fc7ab5cc92748023c53a33d0b",
+  "target_id": "proposition"
+}

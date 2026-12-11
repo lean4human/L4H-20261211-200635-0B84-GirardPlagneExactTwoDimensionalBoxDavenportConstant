@@ -1,0 +1,118 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every integer $m\\ge 2$, let $B_m=([-m,m]\\cap\\mathbb{Z})^2$",
+      "id": "radius",
+      "lean_fragment": "  ∀ m : ℕ, 2 ≤ m →\n    ∃ q maxLength : ℕ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every integer $m\\ge 2$, let $B_m=([-m,m]\\cap\\mathbb{Z})^2$",
+      "id": "closed-two-dimensional-box",
+      "lean_fragment": "      (∀ v ∈ f.support, ∀ i : Fin 2, |v i| ≤ (m : ℤ)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and let $q(m)$ be the least prime that does not divide $m$.",
+      "id": "least-nondividing-prime",
+      "lean_fragment": "      IsLeast {p : ℕ | Nat.Prime p ∧ ¬ (p ∣ m)} q ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Davenport constant $D(B_m)$ is the maximum length $\\ell$ of a minimal zero-sum sequence $x_1,\\ldots,x_\\ell$ of vectors in $B_m$.",
+      "id": "finite-sequence-and-length",
+      "lean_fragment": "    {length | ∃ f : (Fin 2 → ℤ) →₀ ℕ,\n      f ≠ 0 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Such a sequence has $\\ell\\ge 1$ and $\\sum_{i=1}^{\\ell}x_i=0$,",
+      "id": "whole-sequence-zero-sum",
+      "lean_fragment": "    fun f => f.sum (fun v n => (n : ℤ) • v)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and satisfies $\\sum_{i\\in I}x_i\\ne 0$ for every $\\varnothing\\ne I\\subsetneq\\{1,\\ldots,\\ell\\}$.",
+      "id": "minimality-on-proper-subsequences",
+      "lean_fragment": "      (∀ g : (Fin 2 → ℤ) →₀ ℕ, g ≤ f → g ≠ 0 → g ≠ f → total g ≠ 0) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Terms may repeat, and their multiplicities count toward the length. The number of distinct vectors is unrestricted.",
+      "id": "unrestricted-maximum",
+      "lean_fragment": "      IsGreatest (lengths m) maxLength ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The conjecture asserts\n$$D(B_m)=4m^2-q(m).$$",
+      "id": "exact-value",
+      "lean_fragment": "      (maxLength : ℤ) = 4 * (m : ℤ) ^ 2 - (q : ℤ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-24346fb14a8cb4b3616bee49d8cc894c04d8bd89",
+  "reading": {
+    "en": {
+      "contribution": "The target registers the exact-value assertion for every integer radius of at least two. It expresses both attainment and a universal upper bound for lengths of minimal zero-sum sequences, allowing repeated vectors and arbitrary support sizes.",
+      "credit": "Benjamin Girard and Alain Plagne posed the exact-value conjecture in the first assertion of Conjecture One. Their Theorem One settles the case of three distinct vectors, and their Corollary Two establishes the unrestricted lower bound.",
+      "motivation": "The Davenport constant measures how long a minimal zero-sum sequence can be. In dimension two, an exact value for square integer boxes would settle how much the maximum can increase when all support sizes are admitted.",
+      "statement": "For every integer $m\\ge 2$, let $B_m=([-m,m]\\cap\\mathbb{Z})^2$ and let $q(m)$ be the least prime that does not divide $m$. The conjecture asserts\n$$D(B_m)=4m^2-q(m).$$",
+      "title": "Girard–Plagne conjecture on the exact Davenport constant of the two-dimensional integer box"
+    },
+    "zh": {
+      "contribution": "本目标登记对每个至少为二的整数半径的精确值断言。它同时要求这个长度可以达到，并约束所有极小零和序列的长度。向量可以重复，支撑大小任意。",
+      "credit": "Benjamin Girard 和 Alain Plagne 在猜想一的第一条断言中提出精确值猜想。他们在定理一中求出三元素支撑的最大长度，并在推论二中给出无支撑限制的下界。",
+      "motivation": "Davenport 常数衡量极小零和序列能达到的最大长度。确定二维正方形整数盒的精确值，可以判断放开不同向量个数限制后，最大长度能否超过三元素支撑情形。",
+      "statement": "对每个整数 $m\\ge 2$，令 $B_m=([-m,m]\\cap\\mathbb{Z})^2$，并令 $q(m)$ 为不整除 $m$ 的最小素数。猜想断言\n$$D(B_m)=4m^2-q(m).$$",
+      "title": "Girard–Plagne 关于二维整数盒 Davenport 常数精确值的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-200635-0B84-GirardPlagneExactTwoDimensionalBoxDavenportConstant",
+  "review_scope": {
+    "boundary_cases": "Radius two is included and radius one is outside the paper assertion. Both endpoints of each coordinate interval are included. The minimality test covers only nonempty proper submultisets, so it allows the single zero vector.",
+    "correspondence": {
+      "conclusion": "The attained maximum length equals four times the square of the radius minus the least prime that does not divide that radius. Every admissible length is bounded above by this maximum.",
+      "correspondence": "The Lean coordinates encode box membership by absolute values. Finite multiplicity functions encode the sequences up to permutation, with pointwise smaller multiplicities representing selections of positions. The least prime and greatest length are specified by membership and order.",
+      "definitions": "Section One defines the integer box, the length and sum of a finite sequence, minimality over nonempty proper sets of positions and the unrestricted maximum. Section Two defines the least prime failing to divide the radius.",
+      "hypotheses": "The parameter ranges over all integer radii of at least two. Each sequence is finite and has vectors in the closed square integer box. Multiplicities may exceed one, and all support sizes are admitted.",
+      "reviewer": "site-review-SUr7sCe05Gz_G9cczST3YYXQx6WOdqTGQ4p1axBvmwM",
+      "scope": "Girard and Plagne explicitly state the two-dimensional exact value in the first assertion of Conjecture One. Its second assertion concerns the uniqueness of extremizers up to symmetries and reordering. The same paper separately asks about a normalized fixed-support limit.",
+      "source_statement": "The first assertion of Conjecture One on printed and PDF page three of the fixed preprint conjectures an exact value for the unrestricted Davenport constant of the two-dimensional integer box at every integer radius of at least two."
+    },
+    "dependencies": "The proof obligation uses Mathlib for finitely supported multiplicities, integer vectors, primality, divisibility and order extrema. The definitions are local to the frozen target and use the definitions on pages one and two of the paper.",
+    "domains": "Radii, multiplicities, prime candidates and lengths are natural numbers. Vector coordinates and the arithmetic of the final value lie in the integers. The dimension is fixed at two.",
+    "nonvacuity": "The singleton sequence consisting of the zero vector is eligible at every stated radius. A prime divisor of the radius plus one cannot divide the radius, so the prime candidates are nonempty. The paper records a finite upper bound for the unrestricted lengths on page two.",
+    "preparer": "site-publication-24346fb14a8cb4b3616bee49d8cc894c04d8bd89",
+    "reviewer": "site-review-SUr7sCe05Gz_G9cczST3YYXQx6WOdqTGQ4p1axBvmwM",
+    "source_sha256": "703b6408331170b0b0acbe7ef07bcf5a4985a26fc7ab5cc92748023c53a33d0b",
+    "target_digest": "56973d21551e9919cd7aeff3f4499e7c4097d5f082085d0c3bf188a0bee19990"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Benjamin Girard",
+      "Alain Plagne"
+    ],
+    "locator": "Section Two, the first assertion of Conjecture One, on printed page three.",
+    "path": "README.md",
+    "prior_credit": "Benjamin Girard and Alain Plagne posed the exact-value conjecture. Their Theorem One determines the maximum when the support has three elements, and their Corollary Two gives a lower bound for the unrestricted maximum.",
+    "revision": "24346fb14a8cb4b3616bee49d8cc894c04d8bd89",
+    "sha256": "703b6408331170b0b0acbe7ef07bcf5a4985a26fc7ab5cc92748023c53a33d0b"
+  },
+  "source_digest": "703b6408331170b0b0acbe7ef07bcf5a4985a26fc7ab5cc92748023c53a33d0b",
+  "sources": {
+    "README.md": {
+      "sha256": "703b6408331170b0b0acbe7ef07bcf5a4985a26fc7ab5cc92748023c53a33d0b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let total : ((Fin 2 → ℤ) →₀ ℕ) → (Fin 2 → ℤ) :=\n    fun f => f.sum (fun v n => (n : ℤ) • v)\n  let lengths : ℕ → Set ℕ := fun m =>\n    {length | ∃ f : (Fin 2 → ℤ) →₀ ℕ,\n      f ≠ 0 ∧\n      (∀ v ∈ f.support, ∀ i : Fin 2, |v i| ≤ (m : ℤ)) ∧\n      total f = 0 ∧\n      (∀ g : (Fin 2 → ℤ) →₀ ℕ, g ≤ f → g ≠ 0 → g ≠ f → total g ≠ 0) ∧\n      f.sum (fun _ n => n) = length}\n  ∀ m : ℕ, 2 ≤ m →\n    ∃ q maxLength : ℕ,\n      IsLeast {p : ℕ | Nat.Prime p ∧ ¬ (p ∣ m)} q ∧\n      IsGreatest (lengths m) maxLength ∧\n      (maxLength : ℤ) = 4 * (m : ℤ) ^ 2 - (q : ℤ)\n",
+    "state": "preparing",
+    "target_digest": "56973d21551e9919cd7aeff3f4499e7c4097d5f082085d0c3bf188a0bee19990"
+  },
+  "target_id": "proposition"
+}
